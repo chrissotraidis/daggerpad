@@ -146,3 +146,80 @@ Do not label the port device-stable until the remaining physical and complete-ga
 ## Tomorrow's action
 
 Open `Builds/iOS/Simulator/Unity-iPhone.xcodeproj`, select the connected iPad, set the development team, and run. Use `Builds/TestData/daggerfall.zip` for Files import and follow the physical checklist in `docs/TESTING.md`. Re-run `bash scripts/run-simulator-smoke.sh` first if a fresh Simulator regression baseline is wanted.
+
+## Install status and limits from the preview README
+
+This summary sat in the README until December 2026. The current release is in the [README](../README.md#current-status) and the [release notes](https://github.com/chrissotraidis/daggerpad/releases).
+
+| Option | Status | What to do |
+|---|---|---|
+| Public `.ipa` | **Preview 1 published** | Download [`DaggerPad-0.1.0-preview.1-unsigned.ipa`](https://github.com/chrissotraidis/daggerpad/releases/download/v0.1.0-preview.1/DaggerPad-0.1.0-preview.1-unsigned.ipa), then sign it with your own Apple ID before sideloading. |
+| Local development `.ipa` | **Verified August 2, 2026** | A development-signed Release IPA was built, audited, installed, and launched on the physical test iPad. It remains a local, ignored artifact tied to the builder's Apple development profile. |
+| Local iPad build | **Available now** | Follow the fresh-clone instructions below, then sign the generated Xcode project with your Apple development team. |
+| Simulator | **Available now** | Best for setup, UI, and repeatable smoke testing; it is not a substitute for physical-device testing. |
+| App Store / TestFlight | **Not announced** | No listing or public TestFlight currently exists. |
+
+The current development source has been exported with Unity, signed and built
+for arm64, installed over an existing copy, and launched on a 12.9-inch M2
+iPad Pro. The in-place update preserved all three existing save slots. The
+version 10 built-in layouts add clearer contextual command labels without
+changing control placement, hit targets, or bindings, and text-field taps now
+explicitly request the iPad software keyboard.
+
+Those checks prove the build, installation, launch, and save preservation. The
+current physical-iPad captures below confirm the version 10 labels, gameplay,
+classic interfaces, and layout editor. Software-keyboard behavior without an
+attached physical keyboard and long-session performance remain open checks.
+
+Preview 1 uses the same clean arm64 Release app produced at source commit
+`80cd8e5` with Unity `2022.3.62f3` and Xcode 26.6. The public package strips the
+builder's signature and provisioning profile, includes the project and
+third-party notices, and contains no Daggerfall game data or saves. Its SHA-256
+is `d14544e950c8aee756822fbc4bc03f8922644173aa433bae5d7c09d0787de067`.
+
+On August 18, 2026, that exact unsigned IPA was extracted, re-signed with a
+local Apple development identity, verified strictly, installed in place on the
+12.9-inch M2 iPad Pro, and launched. The process remained live and the existing
+36-file save tree matched byte-for-byte after installation. The underlying app
+had already passed the native landscape visual smoke shown below. This proves
+the downloadable payload can be re-signed, installed, and launched; it does
+not replace hands-on control or long-session performance testing.
+
+### What works
+
+| Area | Current result |
+|---|---|
+| Native app | Complete Unity project exports and builds for arm64 iPadOS 15+ through IL2CPP |
+| Rendering | Metal rendering works in Simulator and on physical iPad |
+| Game setup | Files-based ZIP import, validation, local extraction, and path recovery after app-container relocation work |
+| Gameplay | Character creation, Privateer's Hold, pause, inventory, automap, named saves, load, and suspension autosave recovery have been exercised |
+| Touch | Dual-zone movement/look, contextual commands, core actions, touch-scrollable classic lists, three presets, and an in-app layout editor are included |
+| Input options | Touch, keyboard, native `GCMouse` mouse/trackpad input, and the inherited iOS controller path are present |
+| Updates | Imported data, custom layouts, and saves can survive an in-place app update |
+
+For detailed engineering evidence and the remaining physical-device gates, see
+[`docs/STATUS.md`](STATUS.md) and [`docs/TESTING.md`](TESTING.md).
+
+### Supported game
+
+| Game | Engine | Status |
+|---|---|---|
+| **The Elder Scrolls II: Daggerfall** | [Daggerfall Unity](https://github.com/Interkarma/daggerfall-unity) | Supported with user-provided classic game files |
+| Other Elder Scrolls games | — | Not supported by this app |
+
+DaggerPad is a native Daggerfall Unity integration, not a DOS emulator or a
+general Elder Scrolls launcher.
+
+### Important limits
+
+- DaggerPad is an unofficial community port. You must supply your own
+  Daggerfall files.
+- iPadOS uses IL2CPP. Runtime C# mods and precompiled managed mod assemblies do
+  not work; asset-only mods must be rebuilt for the iOS Unity target.
+- A build, installed bundle, launched process, or device-side preset read-back
+  does not by itself prove physical control feel or long-session stability.
+- Physical controller mappings, sustained performance, thermals, battery use,
+  memory, interruption recovery, and a desktop-to-iPad save round trip still
+  need broader device testing.
+- Preview 1 is offered as an unsigned sideload IPA. No App Store build or
+  public TestFlight is currently offered.

@@ -173,3 +173,70 @@ Physical touch feel cannot be closed by source or build verification alone. The 
 12. Complete the longer frame-pacing, thermal, battery, memory, and suspension-recovery passes in `docs/TESTING.md`.
 
 The complete physical-input history and screenshot audits are in `docs/PHYSICAL_IPAD_INPUT_REVIEW_2026-07-19.md`.
+
+## Controls overview from the README
+
+This overview sat in the README until December 2026.
+
+DaggerPad's standard version 10 iPad layout keeps the game view readable while
+placing essential actions within thumb reach:
+
+- **Left half:** touch and drag to move from a floating origin.
+- **Right half:** touch and drag to look; double-tap to use, open, or take the
+  object under the crosshair.
+- **Actions:** Use, Mount / Dismount, Attack, Jump, and Draw / Sheathe sit near
+  the right thumb.
+- **Commands:** Pointer / Look, More / Close, Inventory, Pause / Back, and
+  Edit / Done remain in the bottom strip and describe their current action.
+- **More:** opens automap, rest, quick save/load, status, travel, journals,
+  hand switch, magic items, and a visible Run on/off toggle.
+- **Classic lists:** swipe vertically with one finger to scroll conversations,
+  inventory-style lists, spell lists, and journals that support mouse-wheel
+  input.
+- **Customize:** use Edit to move, resize, enable, disable, or remap controls.
+  Built-in layouts migrate forward while custom layouts are preserved.
+
+| Surface or control | Gameplay behavior |
+|---|---|
+| Left half | Move in any direction; touch, keyboard, and controller movement are arbitrated rather than added together. |
+| Right half | Look without a permanent on-screen stick. |
+| Right-side double tap | Use, activate, open, or take the object under the crosshair. |
+| Use | Explicit alternative to the right-side double tap. |
+| Mount / Dismount | Mount an owned horse or cart outdoors, or return to foot. |
+| Attack | Ready a sheathed weapon on the first tap, then attack. |
+| Jump | Trigger Daggerfall's standard Jump action. |
+| Pointer / Look / Enter | Switch pointer modes during gameplay; the label shows the next action and changes to Enter in dialogs. |
+| More / Close | Open or close the compact secondary-action tray. |
+| Pause / Back | Pause gameplay or close the current Daggerfall window. |
+| Edit / Done | Open or close the layout editor after closing any open utility tray. |
+
+Hold a visible control briefly to show its name in the HUD, away from the
+finger covering the button. Automap is identified as `LOCAL MAP` to distinguish
+it from the travel map. The bundled `simplified-layout`, `gesture-layout`,
+and `accessibility-layout` presets cover the standard, gesture-combat, and
+larger-control starting points.
+
+The current layout, reset behavior, keyboard and trackpad mappings, and
+physical retest list are documented in
+[`docs/IPAD_SETUP_AND_CONTROLS.md`](IPAD_SETUP_AND_CONTROLS.md).
+
+<details>
+<summary><strong>Show keyboard, trackpad, and mouse shortcuts</strong></summary>
+
+| Input | Default behavior |
+|---|---|
+| `W`, `A`, `S`, `D` | Move at the iPad-tuned keyboard scale |
+| Trackpad or mouse motion | Look during captured Look mode |
+| Enter | Toggle Pointer mode and Look mode |
+| Primary, secondary, middle click | Feed Daggerfall's normal mouse actions and menus |
+| `Shift` | Run while held |
+| `Space` | Jump |
+| `C` | Crouch |
+| `M` | Open the automap |
+| `I` | Show status |
+| `Z` | Ready or sheathe the weapon |
+| Escape | Pause, close, or go back |
+
+Daggerfall's normal bindings remain configurable. Pointer lock is requested
+only during active gameplay, not while classic menus are open.
+</details>

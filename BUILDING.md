@@ -120,3 +120,55 @@ Regenerate the Xcode project through the DaggerPad build menu. The export comman
 ### Simulator launch fails before the app process starts
 
 Use the pinned iOS 18.5 runtime. On the current macOS/Xcode host, iOS 26.5 can fail before any app process launches; this also reproduces with Safari and is not a DaggerPad crash.
+
+## Reproducible and game-data-free
+
+```mermaid
+flowchart LR
+    A["DaggerPad Unity source"] --> B["iPadOS Xcode export"]
+    B --> C["Locally signed app"]
+    D["Your Daggerfall folder"] --> E["prepare-game-data.sh"]
+    E --> F["Ignored daggerfall.zip"]
+    C --> G["Files import"]
+    F --> G
+    G --> H["Local data, saves, and gameplay"]
+```
+
+The app build never needs to bundle your Daggerfall files. The preparation
+script creates a separate ignored ZIP from the folder you provide, and the app
+introduces that data only after installation through the iPadOS Files picker.
+
+Before handing off a source build, run:
+
+```sh
+bash scripts/verify-source.sh "/path/to/your/DAGGER"
+bash scripts/verify-xcode-export.sh Builds/iOS/Device
+```
+
+The first command checks the pinned Unity/iPadOS configuration, touch contract,
+the game-data folder you provide, script syntax, and whitespace. If you omit
+the folder, local game-data checks run only when the default ignored `ref/`
+folder exists. The second command checks a generated Xcode export for
+Addressables, Files integration, iPad targeting, indirect input, and the native
+pointer framework.
+
+Generated Unity state, Xcode projects, build products, prepared ZIPs, classic
+game files, saves, and local evidence are ignored and must never be committed.
+
+## Project map
+
+| Path | Purpose |
+|---|---|
+| [`Assets/iOS/`](Assets/iOS/) | iPadOS build, lifecycle, Files, and platform integration |
+| [`Assets/Plugins/iOS/`](Assets/Plugins/iOS/) | Native mouse and trackpad bridge |
+| [`Assets/Android/Scripts/`](Assets/Android/Scripts/) | Shared mobile touch controls and layout management |
+| [`scripts/prepare-game-data.sh`](scripts/prepare-game-data.sh) | Validate local classic files and create the ignored import ZIP |
+| [`scripts/run-simulator-smoke.sh`](scripts/run-simulator-smoke.sh) | Deterministic iPad Simulator build, install, launch, and evidence path |
+| [`scripts/verify-source.sh`](scripts/verify-source.sh) | Source, configuration, touch, and optional local-data gate |
+| [`BUILDING.md`](BUILDING.md) | Fresh-clone build, signing, Simulator, and troubleshooting guide |
+| [`docs/IPAD_SETUP_AND_CONTROLS.md`](docs/IPAD_SETUP_AND_CONTROLS.md) | Physical-iPad setup, safe updates, controls, and acceptance checklist |
+| [`docs/STATUS.md`](docs/STATUS.md) | Implementation evidence and current boundaries |
+| [`docs/TESTING.md`](docs/TESTING.md) | Simulator and physical-device test matrix |
+
+Generated source state, build directories, app products, prepared game-data
+archives, and user saves are local-only and ignored.
