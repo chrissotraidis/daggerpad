@@ -1,5 +1,9 @@
 # DaggerPad implementation status
 
+## To do: week of 7 December 2026
+
+1. **TV retest (Chris).** 0.1.1 (7) with [#12](https://github.com/chrissotraidis/daggerpad/pull/12) (iPad controller scheme) and the merged TV display change (#11) is on Chris's iPad.
+
 Date: 2026-08-18
 
 ## Preview 1 unsigned IPA
