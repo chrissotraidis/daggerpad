@@ -1,5 +1,14 @@
 # DaggerPad implementation status
 
+## Release hold: TV/HDMI retest
+
+TV and HDMI changes merged on `main` after `v0.1.0-preview.2` are intentionally held from a public GitHub Release until verified by hand on a physical TV with a controller. TV display and audio behavior often needs iterative hardware fixes, so `v0.1.0-preview.2` stays the latest public release until that check passes.
+
+Merged PRs on `main` waiting on the next release:
+
+- [#11](https://github.com/chrissotraidis/daggerpad/pull/11): Support iPad TV extended display orientations and wide-window landscape sizing.
+- [#12](https://github.com/chrissotraidis/daggerpad/pull/12): Give DaggerPad a controller scheme for iPad, build 7.
+
 ## To do: week of 7 December 2026
 
 1. **TV retest (Chris).** 0.1.1 (7) with [#12](https://github.com/chrissotraidis/daggerpad/pull/12) (iPad controller scheme) and the merged TV display change (#11) is on Chris's iPad.
